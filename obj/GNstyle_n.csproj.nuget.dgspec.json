@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Windows\\system32\\GNstyle_n\\GNstyle_n.csproj": {}
+    "C:\\Users\\jhona\\Documents\\2026-web06\\GNstyle_n.csproj": {}
   },
   "projects": {
-    "C:\\Windows\\system32\\GNstyle_n\\GNstyle_n.csproj": {
+    "C:\\Users\\jhona\\Documents\\2026-web06\\GNstyle_n.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Windows\\system32\\GNstyle_n\\GNstyle_n.csproj",
+        "projectUniqueName": "C:\\Users\\jhona\\Documents\\2026-web06\\GNstyle_n.csproj",
         "projectName": "GNstyle_n",
-        "projectPath": "C:\\Windows\\system32\\GNstyle_n\\GNstyle_n.csproj",
+        "projectPath": "C:\\Users\\jhona\\Documents\\2026-web06\\GNstyle_n.csproj",
         "packagesPath": "C:\\Users\\jhona\\.nuget\\packages\\",
-        "outputPath": "C:\\Windows\\system32\\GNstyle_n\\obj\\",
+        "outputPath": "C:\\Users\\jhona\\Documents\\2026-web06\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\jhona\\AppData\\Roaming\\NuGet\\NuGet.Config"

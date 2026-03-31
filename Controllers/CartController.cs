@@ -1,48 +1,47 @@
 using Microsoft.AspNetCore.Mvc;
 using GNstyle_n.Models;
-using GNstyle_n.Extensions;
+using System.Linq;
 
 namespace GNstyle_n.Controllers
 {
     public class CartController : Controller
     {
         private readonly IProductoRepository _productoRepository;
+        private readonly ShoppingCart _shoppingCart;
 
-        public CartController(IProductoRepository productoRepository)
+        public CartController(IProductoRepository productoRepository, ShoppingCart shoppingCart)
         {
             _productoRepository = productoRepository;
+            _shoppingCart = shoppingCart;
         }
 
         public IActionResult Index()
         {
-            var cart = HttpContext.Session.GetJson<ShoppingCart>("Cart") ?? new ShoppingCart();
-            return View(cart);
+            return View(_shoppingCart);
         }
 
-        [HttpPost]
-        public IActionResult AddToCart(int productoId)
+        public IActionResult AddToCart(int id)
         {
-            var producto = _productoRepository.GetProductoById(productoId);
+            var producto = _productoRepository.AllProductos
+                            .FirstOrDefault(p => p.ProductoId == id);
+
             if (producto != null)
             {
-                var cart = HttpContext.Session.GetJson<ShoppingCart>("Cart") ?? new ShoppingCart();
-                cart.AddItem(producto, 1);
-                HttpContext.Session.SetJson("Cart", cart);
+                _shoppingCart.AddItem(producto, 1);
             }
-            return RedirectToAction("Index", "Cart");
+
+            return RedirectToAction("Index");
         }
 
-        public IActionResult RemoveFromCart(int productoId)
+        public IActionResult RemoveFromCart(int id)
         {
-            var cart = HttpContext.Session.GetJson<ShoppingCart>("Cart") ?? new ShoppingCart();
-            cart.RemoveItem(productoId);
-            HttpContext.Session.SetJson("Cart", cart);
+            _shoppingCart.RemoveItem(id);
             return RedirectToAction("Index");
         }
 
         public IActionResult ClearCart()
         {
-            HttpContext.Session.Remove("Cart");
+            _shoppingCart.Clear();
             return RedirectToAction("Index");
         }
     }
