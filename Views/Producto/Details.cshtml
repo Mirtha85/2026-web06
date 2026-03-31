@@ -1,0 +1,36 @@
+@model Producto
+
+<div class="container py-5">
+    <div class="row">
+        <!-- Imagen grande -->
+        <div class="col-lg-6">
+            <img src="@Model.ImageUrl" class="img-fluid rounded-4 shadow" alt="@Model.Name" 
+                 style="max-height: 600px; object-fit:cover; width:100%;">
+        </div>
+
+        <!-- Información del producto -->
+        <div class="col-lg-6">
+            <h1 class="display-5 fw-bold gold-text">@Model.Name</h1>
+            <h4 class="text-success">@Model.Price.ToString("c")</h4>
+            <span class="badge bg-danger fs-6">@Model.Genero</span>
+            <hr class="my-4">
+
+            <h5 class="gold-text">Descripción</h5>
+            <p class="lead">@Model.LongDescription ?? Model.ShortDescription</p>
+
+            <h5 class="gold-text mt-4">Material</h5>
+            <p>@Model.Material ?? "100% Algodón Premium"</p>
+
+            <div class="mt-5">
+                <form asp-action="AddToCart" asp-controller="Cart" method="post" class="d-inline">
+                    <input type="hidden" name="productoId" value="@Model.ProductoId" />
+                    <button type="submit" class="btn btn-gnstyle btn-lg px-5 py-3 rounded-pill w-100">
+                        <i class="fas fa-cart-plus"></i> Añadir al carrito
+                    </button>
+                </form>
+            </div>
+
+            <a href="/Producto/List" class="btn btn-outline-light mt-3">← Volver a la tienda</a>
+        </div>
+    </div>
+</div>
